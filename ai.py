@@ -15,8 +15,8 @@ from board import (
     check_winner, is_board_full
 )
 
-# How many moves ahead the AI looks. Higher = smarter but slower.
-DEPTH = 5
+# Default depth — overridden by the difficulty setting chosen in the menu.
+DEFAULT_DEPTH = 5
 
 
 def score_window(window, piece):
@@ -160,7 +160,7 @@ def minimax(board, depth, alpha, beta, maximising):
         return best_col, best_score
 
 
-def get_ai_move(board):
+def get_ai_move(board, depth=DEFAULT_DEPTH):
     """Returns the column the AI has chosen to play."""
-    col, _ = minimax(board, DEPTH, -math.inf, math.inf, True)
+    col, _ = minimax(board, depth, -math.inf, math.inf, True)
     return col
